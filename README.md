@@ -27,7 +27,7 @@ El objetivo principal de NutriAllin es simplificar el trabajo del nutricionista,
 
 Descarga NutriAllin en el siguiente enlace:
 
-[Descargar NutriAllin](doc/descarga/NutriAllin.zip)
+[Descargar NutriAllin](https://github.com/Diegosantosgz/NutriAllin/releases/latest)
 
 Después, descomprime el archivo `.zip` y ejecuta `NutriAllin.exe`.
 
