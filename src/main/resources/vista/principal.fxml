@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane style="-fx-background-color: #e2f1e6;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.nutriallin.controlador.PrincipalControlador">
+
+
+    <left>
+        <VBox prefWidth="230" spacing="18" style="-fx-background-color: white; -fx-padding: 25; -fx-border-color: #e0e6ef; -fx-border-width: 0 1 0 0;">
+
+           <HBox alignment="CENTER_LEFT" prefHeight="217.0" prefWidth="352.0" spacing="12">
+
+    <ImageView fitHeight="167.0" fitWidth="313.0" preserveRatio="true">
+
+        <image>
+            <Image url="@../img/logo_nutriallin.png" />
+        </image>
+
+    </ImageView>
+   
+               <Separator />
+
+</HBox>
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" style="-fx-background-color: #eaf2ff; -fx-text-fill: #0b63ce; -fx-font-weight: bold; -fx-font-size: 15px;" text="Inicio">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true">
+                        <image>
+                            <Image url="@../img/icono_inicio.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" onAction="#irPacientes" style="-fx-background-color: transparent; -fx-font-size: 15px;" text="Pacientes">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true">
+                        <image>
+                            <Image url="@../img/icono_usuario.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" onAction="#irAgenda" style="-fx-background-color: transparent; -fx-font-size: 15px;" text="Agenda">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true">
+                        <image>
+                            <Image url="@../img/icono_agenda.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" onAction="#irAlimentos" style="-fx-background-color: transparent; -fx-font-size: 15px;" text="Alimentos">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true">
+                        <image>
+                            <Image url="@../img/icono_alimentos.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" onAction="#irRecetas" style="-fx-background-color: transparent; -fx-font-size: 15px;" text="Recetas">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true">
+                        <image>
+                            <Image url="@../img/icono_recetas.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Pane VBox.vgrow="ALWAYS" />
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" onAction="#irConfiguracion" style="-fx-background-color: transparent; -fx-font-size: 15px;" text="Configuración">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true">
+                        <image>
+                            <Image url="@../img/icono_configuracion.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" onAction="#cerrarSesion" style="-fx-background-color: transparent; -fx-font-size: 15px;" text="Cerrar sesión">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true">
+                        <image>
+                            <Image url="@../img/icono_cerrar_sesion.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane styleClass="inicio-fondo">
+        <VBox spacing="25" style="-fx-padding: 30;">
+
+            <HBox alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label fx:id="labelUsuario" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #13233f;" text="Hola" />
+
+                    <Label style="-fx-font-size: 15px; -fx-text-fill: #667085;" text="Panel principal de NutriAllin" />
+                </VBox>
+
+                <Pane HBox.hgrow="ALWAYS" />
+
+                <Button onAction="#nuevoPaciente" style="-fx-background-color: #0b63ce; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12 22; -fx-background-radius: 8;" text="+ Nuevo paciente" />
+            </HBox>
+
+            <HBox spacing="20">
+                <VBox spacing="12" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 18; -fx-border-color: #e0e6ef; -fx-border-radius: 18;" HBox.hgrow="ALWAYS">
+
+                    <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Próxima consulta" />
+
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <StackPane prefHeight="70" prefWidth="70">
+                            <Circle fill="#eaf2ff" radius="34" />
+                            <Label fx:id="labelInicialesProxima" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0b63ce;" text="NA" />
+                        </StackPane>
+
+                        <VBox fx:id="panelTextoProxima" spacing="5">
+                            <Label fx:id="labelProximaNombre" style="-fx-font-size: 17px; -fx-font-weight: bold;" text="Sin consulta programada" />
+                            <Label style="-fx-text-fill: #667085;" text="Cuando registres consultas aparecerán aquí" />
+                            <Label fx:id="labelProximaFecha" style="-fx-text-fill: #667085;" text="" />
+                        </VBox>
+                    </HBox>
+
+                </VBox>
+
+                <GridPane hgap="15" vgap="15" HBox.hgrow="ALWAYS">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" />
+                        <ColumnConstraints percentWidth="50" />
+                    </columnConstraints>
+
+                    <VBox spacing="5" style="-fx-background-color: white; -fx-padding: 22; -fx-background-radius: 15; -fx-border-color: #e0e6ef; -fx-border-radius: 15;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label fx:id="labelPacientesTotales" style="-fx-font-size: 28px; -fx-font-weight: bold;" text="0" />
+                        <Label style="-fx-text-fill: #667085;" text="Pacientes totales" />
+                    </VBox>
+
+                    <VBox spacing="5" style="-fx-background-color: white; -fx-padding: 22; -fx-background-radius: 15; -fx-border-color: #e0e6ef; -fx-border-radius: 15;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label fx:id="labelConsultasCompletadas" style="-fx-font-size: 28px; -fx-font-weight: bold;" text="0" />
+                        <Label style="-fx-text-fill: #667085;" text="Consultas completadas" />
+                    </VBox>
+
+                    <VBox spacing="5" style="-fx-background-color: white; -fx-padding: 22; -fx-background-radius: 15; -fx-border-color: #e0e6ef; -fx-border-radius: 15;" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label fx:id="labelPacientesConCita" style="-fx-font-size: 28px; -fx-font-weight: bold;" text="0" />
+                        <Label style="-fx-text-fill: #667085;" text="Pacientes con cita pendiente" />
+                    </VBox>
+
+                    <VBox spacing="5" style="-fx-background-color: white; -fx-padding: 22; -fx-background-radius: 15; -fx-border-color: #e0e6ef; -fx-border-radius: 15;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label fx:id="labelConsultasPendientes" style="-fx-font-size: 28px; -fx-font-weight: bold;" text="0" />
+                        <Label style="-fx-text-fill: #667085;" text="Consultas pendientes" />
+                    </VBox>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                </GridPane>
+            </HBox>
+
+            <HBox spacing="20" VBox.vgrow="ALWAYS">
+                <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 18; -fx-border-color: #e0e6ef; -fx-border-radius: 18;" HBox.hgrow="ALWAYS">
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Próximas consultas" />
+                        <Pane HBox.hgrow="ALWAYS" />
+                        <Button onAction="#irAgenda" style="-fx-background-color: transparent; -fx-text-fill: #0b63ce;" text="Abrir calendario" />
+                    </HBox>
+
+                    <ListView fx:id="listaConsultas" prefHeight="260" />
+                </VBox>
+
+                <VBox prefWidth="480" spacing="15" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 18; -fx-border-color: #e0e6ef; -fx-border-radius: 18;">
+
+                    <Label style="-fx-font-size: 17px; -fx-font-weight: bold;" text="Accesos rápidos" />
+
+                    <Button onAction="#irPacientes" style="-fx-padding: 10 18; -fx-background-color: #eaf2ff; -fx-text-fill: #0b63ce; -fx-font-weight: bold;" text="Gestionar pacientes" />
+
+                    <Button onAction="#crearConsultaRapida" style="-fx-padding: 10 18; -fx-background-color: white; -fx-border-color: #e0e6ef; -fx-border-radius: 8;" text="Crear consulta" />
+                </VBox>
+            </HBox>
+
+        </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

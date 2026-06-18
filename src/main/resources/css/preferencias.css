@@ -1,0 +1,58 @@
+/* CSS escrito para configuracion */
+
+.tema-claro {
+    -fx-background-color: #e2f1e6;
+}
+
+.tema-claro .inicio-fondo {
+    -fx-background-color: #e2f1e6;
+}
+
+.tema-oscuro {
+    -fx-background-color: #111827;
+}
+
+.tema-oscuro .inicio-fondo {
+    -fx-background-color: #111827;
+}
+
+.tema-oscuro .scroll-pane,
+.tema-oscuro .scroll-pane > .viewport {
+    -fx-background-color: #0f172a;
+}
+
+.tema-oscuro .label {
+    -fx-text-fill: #f8fafc;
+}
+
+.tema-oscuro .button {
+    -fx-text-fill: #e5e7eb;
+}
+
+.tema-oscuro .text-field,
+.tema-oscuro .text-area,
+.tema-oscuro .combo-box,
+.tema-oscuro .table-view,
+.tema-oscuro .list-view {
+    -fx-background-color: #111827;
+    -fx-control-inner-background: #111827;
+    -fx-text-fill: #e5e7eb;
+}
+
+.tema-oscuro .table-view .column-header,
+.tema-oscuro .table-view .column-header-background {
+    -fx-background-color: #1f2937;
+}
+
+.tema-oscuro .table-row-cell {
+    -fx-background-color: #111827;
+    -fx-text-fill: #e5e7eb;
+}
+
+.tema-oscuro .table-cell {
+    -fx-text-fill: #f8fafc;
+}
+
+.tema-oscuro .table-row-cell:selected {
+    -fx-background-color: #1d4ed8;
+}

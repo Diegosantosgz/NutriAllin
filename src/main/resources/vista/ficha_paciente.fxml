@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane style="-fx-background-color: #e2f1e6;"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.nutriallin.controlador.FichaPacienteControlador">
+
+    <left>
+        <VBox prefWidth="230" spacing="18"
+              style="-fx-background-color: white; -fx-padding: 25; -fx-border-color: #e0e6ef; -fx-border-width: 0 1 0 0;">
+
+            <HBox alignment="CENTER" style="-fx-padding: 10 0 25 0;">
+                <ImageView fitWidth="190" preserveRatio="true">
+                    <image>
+                        <Image url="@../img/logo_nutriallin.png"/>
+                    </image>
+                </ImageView>
+            </HBox>
+
+            <Separator/>
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" text="Inicio" maxWidth="180" onAction="#irInicio"
+                    style="-fx-background-color: transparent; -fx-font-size: 15px;">
+                <graphic><ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_inicio.png"/></image></ImageView></graphic>
+            </Button>
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" text="Pacientes" maxWidth="180" onAction="#volverPacientes"
+                    style="-fx-background-color: #eaf2ff; -fx-text-fill: #0b63ce; -fx-font-weight: bold; -fx-font-size: 15px;">
+                <graphic><ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_usuario.png"/></image></ImageView></graphic>
+            </Button>
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" text="Agenda" maxWidth="180" onAction="#irAgenda"
+                    style="-fx-background-color: transparent; -fx-font-size: 15px;">
+                <graphic><ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_agenda.png"/></image></ImageView></graphic>
+            </Button>
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" text="Alimentos" maxWidth="180" onAction="#irAlimentos"
+                    style="-fx-background-color: transparent; -fx-font-size: 15px;">
+                <graphic><ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_alimentos.png"/></image></ImageView></graphic>
+            </Button>
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" text="Recetas" maxWidth="180" onAction="#irRecetas"
+                    style="-fx-background-color: transparent; -fx-font-size: 15px;">
+                <graphic><ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_recetas.png"/></image></ImageView></graphic>
+            </Button>
+
+            <Pane VBox.vgrow="ALWAYS"/>
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" text="Configuración" maxWidth="180" onAction="#irConfiguracion"
+                    style="-fx-background-color: transparent; -fx-font-size: 15px;">
+                <graphic><ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_configuracion.png"/></image></ImageView></graphic>
+            </Button>
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" text="Cerrar sesión" maxWidth="180" onAction="#cerrarSesion"
+                    style="-fx-background-color: transparent; -fx-font-size: 15px;">
+                <graphic><ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_cerrar_sesion.png"/></image></ImageView></graphic>
+            </Button>
+        </VBox>
+    </left>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="23" style="-fx-padding: 31 27 28 34;">
+
+                <HBox alignment="CENTER_LEFT">
+                    <VBox spacing="7" translateX="3">
+                        <Label text="Ficha del paciente"
+                               style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+
+                        <Label text="Datos personales, medidas iniciales y datos analíticos"
+                               style="-fx-font-size: 15px; -fx-text-fill: #667085;"/>
+                    </VBox>
+
+                    <Pane HBox.hgrow="ALWAYS"/>
+
+                    <Button text="Guardar ficha"
+                            onAction="#guardarFichaPaciente"
+                            style="-fx-background-color: #0b63ce; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25; -fx-background-radius: 8;"/>
+
+                    <Button text="Volver"
+                            onAction="#volverPacientes"
+                            style="-fx-background-color: white; -fx-text-fill: #0b63ce; -fx-font-weight: bold; -fx-padding: 13 17; -fx-border-color: #0b63ce; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                </HBox>
+
+                <VBox spacing="19"
+                      style="-fx-background-color: white; -fx-padding: 27 22 24 29; -fx-background-radius: 18; -fx-border-color: #e0e6ef; -fx-border-radius: 18;">
+
+                    <Label text="Perfil del paciente" translateX="-2"
+                           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+
+                    <GridPane hgap="22" vgap="11">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="55"/>
+                            <ColumnConstraints percentWidth="45"/>
+                        </columnConstraints>
+
+                        <VBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                            <Label text="Nombre"/>
+                            <TextField fx:id="txtNombre" maxWidth="285" prefWidth="260" promptText="Nombre"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                            <Label text="Apellidos" translateX="4"/>
+                            <TextField fx:id="txtApellidos" promptText="Apellidos"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                            <Label text="Fecha de nacimiento" translateX="2"/>
+                            <TextField fx:id="txtFechaNacimiento" maxWidth="230" prefWidth="205" promptText="dd/mm/aaaa"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                            <Label text="DNI / NIE / Pasaporte"/>
+                            <TextField fx:id="txtDni" maxWidth="275" prefWidth="250" promptText="Documento identificativo"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                            <Label text="Estado civil"/>
+                            <TextField fx:id="txtEstadoCivil" maxWidth="205" prefWidth="180" promptText="Estado civil"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                            <Label text="Nacionalidad" translateX="-1"/>
+                            <TextField fx:id="txtNacionalidad" maxWidth="260" prefWidth="225" promptText="Nacionalidad"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="3" GridPane.columnIndex="0">
+                            <Label text="Dirección"/>
+                            <TextField fx:id="txtDireccion" promptText="Dirección"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                            <Label text="Código postal"/>
+                            <TextField fx:id="txtCodigoPostal" promptText="Código postal"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="4" GridPane.columnIndex="0">
+                            <Label text="Teléfono"/>
+                            <TextField fx:id="txtTelefono" promptText="Teléfono"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                            <Label text="Correo"/>
+                            <TextField fx:id="txtCorreo" promptText="Correo electrónico"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+                <HBox spacing="26">
+
+                    <VBox spacing="15" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white; -fx-padding: 22 28 27 21; -fx-background-radius: 18; -fx-border-color: #e0e6ef; -fx-border-radius: 18;">
+
+                        <Label text="Medidas antropométricas iniciales" translateX="5"
+                               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+
+                        <GridPane hgap="12" vgap="16">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="44"/>
+                                <ColumnConstraints percentWidth="56"/>
+                            </columnConstraints>
+
+                            <VBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                                <Label text="Fecha"/>
+                                <TextField fx:id="txtFechaMedicion" maxWidth="215" prefWidth="195" promptText="dd/mm/aaaa"/>
+                            </VBox>
+
+                            
+
+                            <VBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                                <Label text="Peso inicial"/>
+                                <TextField fx:id="txtPesoInicial" maxWidth="150" prefWidth="130" promptText="kg"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                                <Label text="Talla" translateX="5"/>
+                                <TextField fx:id="txtTalla" maxWidth="145" prefWidth="125" promptText="cm"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                                <Label text="IMC inicial"/>
+                                <TextField fx:id="txtImcInicial" maxWidth="150" prefWidth="128" promptText="IMC"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                                <Label text="Actividad fisica"/>
+                                <ComboBox fx:id="comboActividadFisica" maxWidth="Infinity" promptText="Actividad fisica"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="3" GridPane.columnIndex="0">
+                                <Label text="Circunferencia cintura"/>
+                                <TextField fx:id="txtCircunferenciaCintura" promptText="cm"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                                <Label text="Circunferencia cadera"/>
+                                <TextField fx:id="txtCircunferenciaCadera" promptText="cm"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="4" GridPane.columnIndex="0">
+                                <Label text="Circunferencia muslo"/>
+                                <TextField fx:id="txtCircunferenciaMuslo" promptText="cm"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                                <Label text="Circunferencia pierna"/>
+                                <TextField fx:id="txtCircunferenciaPierna" promptText="cm"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="5" GridPane.columnIndex="0">
+                                <Label text="Masa magra"/>
+                                <TextField fx:id="txtMasaMagra" maxWidth="160" prefWidth="140" promptText="kg"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="5" GridPane.columnIndex="1">
+                                <Label text="Masa grasa" translateX="-2"/>
+                                <TextField fx:id="txtMasaGrasa" maxWidth="168" prefWidth="145" promptText="kg / %"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="6" GridPane.columnIndex="0">
+                                <Label text="Pliegue bíceps"/>
+                                <TextField fx:id="txtPliegueBiceps" promptText="mm"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="6" GridPane.columnIndex="1">
+                                <Label text="Pliegue tríceps"/>
+                                <TextField fx:id="txtPliegueTriceps" promptText="mm"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="7" GridPane.columnIndex="0">
+                                <Label text="Pliegue subescapular"/>
+                                <TextField fx:id="txtPliegueSubescapular" promptText="mm"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.rowIndex="7" GridPane.columnIndex="1">
+                                <Label text="Pliegue suprailíaco"/>
+                                <TextField fx:id="txtPliegueSuprailiaco" promptText="mm"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <VBox spacing="20" prefWidth="362"
+                          style="-fx-background-color: white; -fx-padding: 27 18 22 26; -fx-background-radius: 18; -fx-border-color: #e0e6ef; -fx-border-radius: 18;">
+
+                        <Label text="Datos analíticos"
+                               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+
+                        <VBox spacing="6">
+                            <Label text="Tensión arterial"/>
+                            <TextField fx:id="txtTensionArterial" maxWidth="205" prefWidth="185" promptText="Ej: 120/80"/>
+                        </VBox>
+
+                        <Separator/>
+
+                        <Label text="Valores ideales"
+                               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+                        <VBox spacing="8">
+                            <Label fx:id="labelImcIdeal" text="IMC ideal: -"/>
+                            <Label fx:id="labelPesoIdeal" text="Peso ideal: -"/>
+                            <Label fx:id="labelKcalObjetivo" text="Kcal recomendadas: -"/>
+                        </VBox>
+
+                        <Pane VBox.vgrow="ALWAYS"/>
+
+                        <Button text="Guardar ficha completa"
+                                onAction="#guardarFichaPaciente"
+                                maxWidth="320"
+                                style="-fx-background-color: #0b63ce; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 13; -fx-background-radius: 10;"/>
+                    </VBox>
+
+                </HBox>
+
+                <VBox spacing="20"
+                      style="-fx-background-color: white; -fx-padding: 26 21 24 30; -fx-background-radius: 18; -fx-border-color: #e0e6ef; -fx-border-radius: 18;">
+
+                    <Label text="Historia clínica" translateX="4"
+                           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+
+                    <GridPane hgap="23" vgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="46"/>
+                            <ColumnConstraints percentWidth="54"/>
+                        </columnConstraints>
+
+                        <VBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                            <Label text="Patologías"/>
+                            <TextField fx:id="txtPatologias" promptText="Patologías relevantes"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                            <Label text="Medicación"/>
+                            <TextField fx:id="txtMedicacion" promptText="Medicación actual"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                            <Label text="Antecedentes familiares"/>
+                            <TextField fx:id="txtAntecedentesFamiliares" promptText="Antecedentes familiares"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                            <Label text="Fumador" translateX="-3"/>
+                            <ComboBox fx:id="comboFumador" maxWidth="Infinity" promptText="Sí / No"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                            <Label text="Frecuencia si fuma"/>
+                            <TextField fx:id="txtFrecuenciaFumador" promptText="Ej: 5 cigarrillos/día"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                            <Label text="Alergias e intolerancias"/>
+                            <TextField fx:id="txtAlergiasIntolerancias" promptText="Alergias o intolerancias"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+                <VBox spacing="15"
+                      style="-fx-background-color: white; -fx-padding: 27 24 22 28; -fx-background-radius: 18; -fx-border-color: #e0e6ef; -fx-border-radius: 18;">
+
+                    <Label text="Frecuencia de consumo de alimentos" translateX="-1"
+                           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+
+                    <GridPane hgap="18" vgap="9">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="21"/>
+                            <ColumnConstraints percentWidth="46"/>
+                            <ColumnConstraints percentWidth="33"/>
+                        </columnConstraints>
+
+                        <Label text="Ternera" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoTernera" promptText="Tipo o detalle" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoTernera" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+
+                        <Label text="Pescado" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoPescado" promptText="Tipo o detalle" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoPescado" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+                        <Label text="Pollo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoPollo" promptText="Tipo o detalle" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoPollo" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+
+                        <Label text="Cerdo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoCerdo" promptText="Tipo o detalle" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoCerdo" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+
+                        <Label text="Huevo" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoHuevo" promptText="Tipo o detalle" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoHuevo" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+
+                        <Label text="Arroz" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoArroz" promptText="Tipo o detalle" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoArroz" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+
+                        <Label text="Patatas" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoPatatas" promptText="Tipo o detalle" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoPatatas" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="2"/>
+
+                        <Label text="Verduras" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoVerduras" promptText="Cuales o que tipo" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoVerduras" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="2"/>
+
+                        <Label text="Legumbres" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoLegumbres" promptText="Cuales o que tipo" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoLegumbres" maxWidth="Infinity" GridPane.rowIndex="8" GridPane.columnIndex="2"/>
+
+                        <Label text="Lacteos" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoLacteos" promptText="Cuales o que tipo" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoLacteos" maxWidth="Infinity" GridPane.rowIndex="9" GridPane.columnIndex="2"/>
+
+                        <Label text="Frutos secos" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoFrutosSecos" promptText="Cuales o que tipo" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoFrutosSecos" maxWidth="Infinity" GridPane.rowIndex="10" GridPane.columnIndex="2"/>
+
+                        <Label text="Embutidos" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoEmbutidos" promptText="Cuales o que tipo" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoEmbutidos" maxWidth="Infinity" GridPane.rowIndex="11" GridPane.columnIndex="2"/>
+
+                        <Label text="Frutas" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtConsumoFrutas" promptText="Cuales o que tipo" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+                        <ComboBox fx:id="comboConsumoFrutas" maxWidth="Infinity" GridPane.rowIndex="12" GridPane.columnIndex="2"/>
+                    </GridPane>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

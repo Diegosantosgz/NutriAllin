@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane style="-fx-background-color: #e2f1e6;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.nutriallin.controlador.PacientesControlador">
+
+    <left>
+        <VBox prefWidth="230" spacing="18" style="-fx-background-color: white; -fx-padding: 25; -fx-border-color: #e0e6ef; -fx-border-width: 0 1 0 0;">
+            <HBox alignment="CENTER" style="-fx-padding: 10 0 25 0;">
+                <ImageView fitHeight="199" fitWidth="258" preserveRatio="true">
+                    <image>
+                        <Image url="@../img/logo_nutriallin.png" />
+                    </image>
+                </ImageView>
+            </HBox>
+
+            <Separator />
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" onAction="#irInicio" style="-fx-background-color: transparent; -fx-font-size: 15px;" text="Inicio">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_inicio.png" /></image></ImageView>
+                </graphic>
+            </Button>
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" style="-fx-background-color: #eaf2ff; -fx-text-fill: #0b63ce; -fx-font-weight: bold; -fx-font-size: 15px;" text="Pacientes">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_usuario.png" /></image></ImageView>
+                </graphic>
+            </Button>
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" onAction="#irAgenda" style="-fx-background-color: transparent; -fx-font-size: 15px;" text="Agenda">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_agenda.png" /></image></ImageView>
+                </graphic>
+            </Button>
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" onAction="#irAlimentos" style="-fx-background-color: transparent; -fx-font-size: 15px;" text="Alimentos">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_alimentos.png" /></image></ImageView>
+                </graphic>
+            </Button>
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" onAction="#irRecetas" style="-fx-background-color: transparent; -fx-font-size: 15px;" text="Recetas">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_recetas.png" /></image></ImageView>
+                </graphic>
+            </Button>
+
+            <Pane VBox.vgrow="ALWAYS" />
+
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" onAction="#irConfiguracion" style="-fx-background-color: transparent; -fx-font-size: 15px;" text="Configuración">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_configuracion.png" /></image></ImageView>
+                </graphic>
+            </Button>
+            <Button alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="180" onAction="#cerrarSesion" style="-fx-background-color: transparent; -fx-font-size: 15px;" text="Cerrar sesión">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20" preserveRatio="true"><image><Image url="@../img/icono_cerrar_sesion.png" /></image></ImageView>
+                </graphic>
+            </Button>
+        </VBox>
+    </left>
+
+    <center>
+        <HBox spacing="20" style="-fx-padding: 20;">
+            <VBox prefWidth="520" spacing="18" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 18; -fx-border-color: #e0e6ef; -fx-border-radius: 18;">
+                <HBox alignment="CENTER_LEFT">
+                    <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #111827;" text="Pacientes" />
+                    <Pane HBox.hgrow="ALWAYS" />
+                    <Button onAction="#nuevoPaciente" style="-fx-background-color: #0b63ce; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12 20; -fx-background-radius: 8;" text="+ Nuevo paciente" />
+                </HBox>
+
+                <HBox spacing="10">
+                    <TextField fx:id="txtBuscarPaciente" onAction="#filtrarPacientes" promptText="Buscar paciente..." style="-fx-padding: 12; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #e0e6ef;" HBox.hgrow="ALWAYS" />
+                    <Button onAction="#filtrarPacientes" style="-fx-padding: 12 18; -fx-background-color: white; -fx-border-color: #e0e6ef; -fx-border-radius: 8;" text="Filtrar" />
+                </HBox>
+
+                <TableView fx:id="tablaPacientes" style="-fx-background-radius: 10;" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colNombre" prefWidth="220" text="Nombre" />
+                        <TableColumn fx:id="colEdad" prefWidth="90" text="Edad" />
+                        <TableColumn fx:id="colUltimaConsulta" prefWidth="157" text="Última consulta" />
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="18" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 18; -fx-border-color: #e0e6ef; -fx-border-radius: 18;" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Button onAction="#irInicio" style="-fx-background-color: transparent; -fx-font-size: 22px;" text="←" />
+                    <Label fx:id="labelNombrePaciente" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #111827;" text="Selecciona un paciente" />
+                    <Pane HBox.hgrow="ALWAYS" />
+                    <Button onAction="#nuevaConsulta" style="-fx-padding: 10 18; -fx-background-color: #ecfdf3; -fx-text-fill: #16a34a; -fx-border-color: #86efac; -fx-border-radius: 8; -fx-background-radius: 8;" text="Nueva consulta" />
+                    <Button onAction="#verPerfilCompleto" style="-fx-padding: 10 18; -fx-background-color: white; -fx-border-color: #0b63ce; -fx-text-fill: #0b63ce; -fx-border-radius: 8;" text="Ver perfil completo" />
+                    <Button onAction="#editarPaciente" style="-fx-padding: 10 18; -fx-background-color: #fff7ed; -fx-text-fill: #ea580c; -fx-border-color: #fdba74; -fx-border-radius: 8; -fx-background-radius: 8;" text="Editar" />
+                    <Button onAction="#eliminarPaciente" style="-fx-padding: 10 18; -fx-background-color: #fff5f5; -fx-text-fill: #d32f2f; -fx-border-color: #ef9a9a; -fx-border-radius: 8;" text="Eliminar" />
+                </HBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="25">
+                    <StackPane prefHeight="95" prefWidth="95">
+                        <Circle fill="#eaf2ff" radius="48" />
+                        <Label fx:id="labelIniciales" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #0b63ce;" text="NA" />
+                    </StackPane>
+
+                    <VBox spacing="8">
+                        <Label fx:id="labelDni" text="DNI: -" />
+                        <Label fx:id="labelTelefono" text="Teléfono: -" />
+                        <Label fx:id="labelCorreo" text="Correo: -" />
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="12" style="-fx-border-color: #e5eaf2; -fx-border-width: 0 0 1 0; -fx-padding: 0 0 12 0;">
+                    <Button fx:id="btnResumen" onAction="#mostrarResumen" style="-fx-background-color: transparent; -fx-text-fill: #0b63ce; -fx-font-weight: bold;" text="Resumen" />
+                    <Button fx:id="btnMediciones" onAction="#mostrarMediciones" style="-fx-background-color: transparent;" text="Mediciones" />
+                    <Button fx:id="btnConsultas" onAction="#mostrarConsultas" style="-fx-background-color: transparent;" text="Consultas" />
+                    <Button fx:id="btnHistorial" onAction="#mostrarHistorial" style="-fx-background-color: transparent;" text="Historial clínico" />
+                    <Button fx:id="btnPlan" onAction="#mostrarPlan" style="-fx-background-color: transparent;" text="Alimentos" />
+                    <Button fx:id="btnPlanDietetico" onAction="#mostrarPlanDietetico" style="-fx-background-color: transparent;" text="Plan dietético" />
+                    <Button fx:id="btnProgreso" onAction="#mostrarProgreso" style="-fx-background-color: transparent;" text="Progreso" />
+                    <Button fx:id="btnDocumentos" onAction="#mostrarDocumentos" style="-fx-background-color: transparent;" text="Documentos" />
+                </HBox>
+
+                <StackPane fx:id="panelContenido" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="panelResumen" spacing="18">
+                        <GridPane hgap="18" vgap="18">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50" />
+                                <ColumnConstraints percentWidth="50" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+
+                            <VBox spacing="10" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Información general" />
+                                <Label fx:id="labelFechaNacimientoResumen" text="Fecha nacimiento: -" />
+                                <Label fx:id="labelEstadoCivil" text="Estado civil: -" />
+                                <Label fx:id="labelNacionalidad" text="Nacionalidad: -" />
+                                <Label fx:id="labelDireccion" text="Dirección: -" />
+                                <Label fx:id="labelCodigoPostal" text="Código postal: -" />
+                                <Label fx:id="labelTensionArterialResumen" text="Tensión arterial: -" />
+                            </VBox>
+
+                            <VBox spacing="10" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Última consulta" />
+                                <Label fx:id="labelFechaConsulta" text="Fecha: -" />
+                                <Label fx:id="labelMotivoConsulta" text="Motivo: -" />
+                                <Label fx:id="labelPeso" text="Peso: -" />
+                                <Label fx:id="labelImc" text="IMC: -" />
+                            </VBox>
+
+                            <VBox spacing="10" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Mediciones principales" />
+                                <Label fx:id="labelTalla" text="Talla: -" />
+                                <Label fx:id="labelMasaGrasa" text="Masa grasa: -" />
+                                <Label fx:id="labelMasaMagra" text="Masa magra: -" />
+                            </VBox>
+
+                            <VBox spacing="10" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Objetivos" />
+                                <Label fx:id="labelObjetivoPrincipal" text="Objetivo principal: -" />
+                                <Label fx:id="labelImcIdealResumen" text="IMC ideal: -" />
+                                <Label fx:id="labelPesoObjetivo" text="Peso objetivo: -" />
+                                <Label fx:id="labelKcalObjetivoResumen" text="Kcal recomendadas: -" />
+                                <ProgressBar fx:id="barraProgreso" prefWidth="300" progress="0.0" />
+                            </VBox>
+                        </GridPane>
+
+                        <VBox spacing="10" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;">
+                            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Consultas recientes" />
+                            <TableView fx:id="tablaConsultasRecientes" prefHeight="170">
+                                <columns>
+                                    <TableColumn fx:id="colFechaConsultaResumen" prefWidth="160" text="Fecha" />
+                                    <TableColumn fx:id="colMotivoConsultaResumen" prefWidth="260" text="Motivo" />
+                                    <TableColumn fx:id="colPesoConsultaResumen" prefWidth="140" text="Peso" />
+                                    <TableColumn fx:id="colNotasConsultaResumen" prefWidth="350" text="Notas" />
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="panelMediciones" managed="false" spacing="18" visible="false">
+                        <VBox spacing="12" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;">
+                            <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Mediciones completas" />
+
+                            <GridPane hgap="18" vgap="14">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50" />
+                                    <ColumnConstraints percentWidth="50" />
+                                </columnConstraints>
+
+                                <Label fx:id="labelPesoMediciones" text="Peso inicial: -" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <Label fx:id="labelTallaMediciones" text="Talla: -" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label fx:id="labelImcMediciones" text="IMC inicial: -" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <Label fx:id="labelMasaGrasaMediciones" text="Masa grasa: -" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label fx:id="labelMasaMagraMediciones" text="Masa magra: -" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <Label fx:id="labelCinturaMediciones" text="Circunferencia cintura: -" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <Label fx:id="labelCaderaMediciones" text="Circunferencia cadera: -" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                <Label fx:id="labelMusloMediciones" text="Circunferencia muslo: -" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                <Label fx:id="labelPiernaMediciones" text="Circunferencia pierna: -" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                <Label fx:id="labelPliegueBicepsMediciones" text="Pliegue bíceps: -" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                <Label fx:id="labelPliegueTricepsMediciones" text="Pliegue tríceps: -" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                <Label fx:id="labelPliegueSubescapularMediciones" text="Pliegue subescapular: -" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                <Label fx:id="labelPliegueSuprailiacoMediciones" text="Pliegue suprailíaco: -" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                            </GridPane>
+                        </VBox>
+
+                        <VBox spacing="10" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;" VBox.vgrow="ALWAYS">
+                            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Histórico de mediciones" />
+                            <TableView fx:id="tablaMediciones" prefHeight="260" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colFechaMedicion" prefWidth="115" text="Fecha" />
+                                    <TableColumn fx:id="colSemanaMedicion" prefWidth="85" text="Semana" />
+                                    <TableColumn fx:id="colPesoMedicion" prefWidth="90" text="Peso" />
+                                    <TableColumn fx:id="colImcMedicion" prefWidth="90" text="IMC" />
+                                    <TableColumn fx:id="colMasaGrasaMedicion" prefWidth="120" text="Masa grasa" />
+                                    <TableColumn fx:id="colMasaMagraMedicion" prefWidth="120" text="Masa magra" />
+                                    <TableColumn fx:id="colKcalMedicion" prefWidth="115" text="Kcal" />
+                                    <TableColumn fx:id="colCinturaMedicion" prefWidth="115" text="C. cintura" />
+                                    <TableColumn fx:id="colCaderaMedicion" prefWidth="115" text="C. cadera" />
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="panelConsultas" managed="false" spacing="12" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;" visible="false">
+                        <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Consultas" />
+                        <TableView fx:id="tablaConsultas" prefHeight="230">
+                            <columns>
+                                <TableColumn fx:id="colFechaConsulta" prefWidth="115" text="Fecha" />
+                                <TableColumn fx:id="colMotivoConsultaTabla" prefWidth="170" text="Motivo" />
+                                <TableColumn fx:id="colPesoConsultaTabla" prefWidth="90" text="Peso" />
+                                <TableColumn fx:id="colObjetivoConsulta" prefWidth="260" text="Objetivo" />
+                                <TableColumn fx:id="colObservacionesConsulta" prefWidth="360" text="Observaciones" />
+                            </columns>
+                        </TableView>
+
+                        <GridPane hgap="18" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50" />
+                                <ColumnConstraints percentWidth="50" />
+                            </columnConstraints>
+
+                            <Label fx:id="labelConsultaDesayuno" text="Desayuno: -" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <Label fx:id="labelConsultaMediaManana" text="Media mañana: -" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                            <Label fx:id="labelConsultaComida" text="Comida: -" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <Label fx:id="labelConsultaMerienda" text="Merienda: -" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            <Label fx:id="labelConsultaCena" text="Cena: -" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <Label fx:id="labelConsultaSnacks" text="Picoteos: -" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                            <Label fx:id="labelConsultaAgua" text="Agua: -" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                            <Label fx:id="labelConsultaActividad" text="Actividad física: -" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            <Label fx:id="labelConsultaHambre" text="Hambre/ansiedad: -" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                            <Label fx:id="labelConsultaDigestion" text="Digestión: -" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                            <Label fx:id="labelConsultaSueno" text="Sueño: -" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                            <Label fx:id="labelConsultaAdherencia" text="Adherencia: -" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        </GridPane>
+                    </VBox>
+
+                    <VBox fx:id="panelHistorial" managed="false" spacing="12" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;" visible="false">
+                        <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Historial clínico" />
+                        <GridPane hgap="18" vgap="14">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50" />
+                                <ColumnConstraints percentWidth="50" />
+                            </columnConstraints>
+
+                            <Label fx:id="labelHistorialPatologias" text="Patologías: -" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <Label fx:id="labelHistorialMedicacion" text="Medicación: -" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                            <Label fx:id="labelHistorialAntecedentes" text="Antecedentes familiares: -" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <Label fx:id="labelHistorialFumador" text="Fumador: -" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            <Label fx:id="labelHistorialFrecuenciaFumador" text="Frecuencia: -" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <Label fx:id="labelHistorialAlergias" text="Alergias e intolerancias: -" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        </GridPane>
+                    </VBox>
+
+                    <VBox fx:id="panelPlan" managed="false" spacing="12" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;" visible="false">
+                        <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Alimentos" />
+                        <TableView fx:id="tablaAlimentosPaciente" prefHeight="230">
+                            <columns>
+                                <TableColumn fx:id="colAlimentoPacienteNombre" prefWidth="250" text="Nombre" />
+                                <TableColumn fx:id="colAlimentoPacienteEnergia" prefWidth="120" text="Energía" />
+                                <TableColumn fx:id="colAlimentoPacienteProteina" prefWidth="120" text="Proteína" />
+                                <TableColumn fx:id="colAlimentoPacienteHidratos" prefWidth="130" text="H. carbono" />
+                                <TableColumn fx:id="colAlimentoPacienteGrasa" prefWidth="110" text="Grasa" />
+                                <TableColumn fx:id="colAlimentoPacienteFibra" prefWidth="100" text="Fibra" />
+                            </columns>
+                        </TableView>
+
+                        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Distribución de macronutrientes y fibra" />
+                        <PieChart fx:id="graficoAlimentosPaciente" labelsVisible="true" legendVisible="true" prefHeight="280" />
+                    </VBox>
+
+                    <VBox fx:id="panelPlanDietetico" managed="false" spacing="12" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;" visible="false">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Plan dietético" />
+                            <Pane HBox.hgrow="ALWAYS" />
+                            <Label style="-fx-text-fill: #667085;" text="Historial guardado desde las consultas" />
+                        </HBox>
+
+                        <TableView fx:id="tablaPlanDietetico" prefHeight="420" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colPlanFecha" prefWidth="150" text="Consulta" />
+                                <TableColumn fx:id="colPlanDia" prefWidth="160" text="Día" />
+                                <TableColumn fx:id="colPlanTipoComida" prefWidth="160" text="Tipo comida" />
+                                <TableColumn fx:id="colPlanReceta" prefWidth="360" text="Receta" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <VBox fx:id="panelProgreso" managed="false" spacing="12" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;" visible="false">
+                        <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Progreso" />
+                        <Label fx:id="labelProgresoEstado" text="Selecciona un paciente para ver la evolución del peso." />
+                        <BarChart fx:id="graficoPesoProgreso" animated="false" barGap="4" categoryGap="28" legendVisible="false" prefHeight="520" VBox.vgrow="ALWAYS">
+                            <xAxis>
+                                <CategoryAxis fx:id="ejeSemanaProgreso" label="Semana (0 inicial)" />
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis fx:id="ejePesoProgreso" label="Peso (kg)" minorTickCount="1" tickUnit="20" />
+                            </yAxis>
+                        </BarChart>
+                    </VBox>
+
+                    <VBox fx:id="panelDocumentos" managed="false" spacing="12" style="-fx-padding: 18; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e6ef; -fx-border-radius: 12;" visible="false">
+                        <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Documentos" />
+                        <Label text="Genera la documentación del paciente con las recomendaciones registradas en consulta." />
+                        <HBox spacing="10">
+                            <Button onAction="#generarDocumentacion" style="-fx-padding: 10 18; -fx-background-color: #0b63ce; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;" text="Generar Documentacion" />
+                            <Button onAction="#generarDocumentacionEditable" style="-fx-padding: 10 18; -fx-background-color: white; -fx-text-fill: #0b63ce; -fx-font-weight: bold; -fx-border-color: #93c5fd; -fx-border-radius: 8; -fx-background-radius: 8;" text="Generar Documentacion Editable" />
+                        </HBox>
+                    </VBox>
+                </StackPane>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
